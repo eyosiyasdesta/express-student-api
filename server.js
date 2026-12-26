@@ -39,6 +39,33 @@ app.get("/api/students/:id", (req, res) => {
 
   res.status(200).json(student);
 });
+// put method to update a student by id and return 404 if not found
+app.put("/api/students/:id", (req, res) => {
+  const student = students.find((s) => s.id === Number(req.params.id));
+
+  if (!student) {
+    return res.status(404).json({ error: "Student not found" });
+  }
+
+  const { name } = req.body;
+  if (typeof name !== "string" || !name.trim()) {
+    return res.status(400).json({ error: "name is required" });
+  }
+
+  student.name = name.trim();
+  res.status(200).json(student);
+});
+// delete method to delete a student by id and return 404 if not found
+app.delete("/api/students/:id", (req, res) => {
+  const index = students.findIndex((s) => s.id === Number(req.params.id));
+
+  if (index === -1) {
+    return res.status(404).json({ error: "Student not found" });
+  }
+
+  const [removed] = students.splice(index, 1);
+  res.status(200).json({ message: "Student deleted", student: removed });
+});
 app.listen(PORT, () => {
   console.log("Server running at http://localhost:" + PORT);
 });

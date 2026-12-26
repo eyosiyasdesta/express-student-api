@@ -29,7 +29,16 @@ app.post("/api/students", (req, res) => {
   students.push(student);
   res.status(201).json(student);
 });
+// get method to get a student by id and return 404 if not found
+app.get("/api/students/:id", (req, res) => {
+  const student = students.find((s) => s.id === Number(req.params.id));
 
+  if (!student) {
+    return res.status(404).json({ error: "Student not found" });
+  }
+
+  res.status(200).json(student);
+});
 app.listen(PORT, () => {
   console.log("Server running at http://localhost:" + PORT);
 });
